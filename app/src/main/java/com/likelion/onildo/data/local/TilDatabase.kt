@@ -4,29 +4,17 @@ import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import androidx.room.migration.Migration
+import androidx.sqlite.db.SupportSQLiteDatabase
 
 @Database(
-    entities = [TilEntity::class],
-    version = 1,
+    entities = [TilEntity::class, MonthlyReviewEntity::class],
+    version = 2,
     exportSchema = false
 )
 abstract class TilDatabase : RoomDatabase() {
     abstract fun tilDao(): TilDao
 
-    companion object {
-        @Volatile
-        private var INSTANCE: TilDatabase? = null
+    abstract fun reviewDao(): MonthlyReviewDao
 
-        fun getDatabase(context: Context): TilDatabase {
-            return INSTANCE ?: synchronized(this) {
-                val instance = Room.databaseBuilder(
-                    context.applicationContext,
-                    TilDatabase::class.java,
-                    "onildo_db"
-                ).build()
-                INSTANCE = instance
-                instance
-            }
-        }
-    }
 }
