@@ -48,5 +48,5 @@ class TilRepository @Inject constructor(
     suspend fun generateMonthlyReview(tilList: List<TilEntity>): Result<MonthlyReview> =
         runCatching { dataSource.generateMonthlyReview(tilList) }
 
-
+    suspend fun getLatestTilSync(): TilEntity? = dao.getLatestTil()
 }

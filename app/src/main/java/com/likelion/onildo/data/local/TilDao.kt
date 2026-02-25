@@ -30,4 +30,7 @@ interface TilDao {
 
     @Query("SELECT * FROM tils WHERE createdAt >= :startTime ORDER BY createdAt ASC")
     fun getTilsRecently(startTime: Long): Flow<List<TilEntity>>
+
+    @Query("SELECT * FROM tils ORDER BY createdAt DESC LIMIT 1")
+    suspend fun getLatestTil(): TilEntity?
 }
