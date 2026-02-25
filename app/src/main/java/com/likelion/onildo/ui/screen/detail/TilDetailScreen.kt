@@ -52,7 +52,7 @@ import com.likelion.onildo.ui.component.DifficultyLevelBar
 fun TilDetailScreen(
     navController: NavHostController,
     viewModel: TilDetailViewModel = hiltViewModel(),
-    tilId: Long?
+    // tilId: Long?
 ) {
     val tilDetailState by viewModel.tilDetailState.collectAsState()
     var showDialog by remember { mutableStateOf(false) }

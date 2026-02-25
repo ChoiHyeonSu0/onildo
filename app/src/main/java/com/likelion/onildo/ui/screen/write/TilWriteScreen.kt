@@ -3,7 +3,6 @@ package com.likelion.onildo.ui.screen.write
 import android.util.Log
 import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -18,7 +17,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -29,15 +27,11 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -46,8 +40,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavHostController
-import com.likelion.onildo.data.local.TilEntity
-import com.likelion.onildo.ui.screen.detail.TilDetailState
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -55,11 +47,6 @@ fun TilWriteScreen(
     viewModel: TilWriteViewModel = hiltViewModel(),
     navController: NavHostController
 ) {
-    /*var title by rememberSaveable { mutableStateOf("") }
-    var learned by rememberSaveable { mutableStateOf("") }
-    var difficulty by rememberSaveable { mutableStateOf("") }
-    var tomorrow by rememberSaveable { mutableStateOf("") }*/
-
     val uiState by viewModel.uiState.collectAsState()
     val tilDetailState by viewModel.tilDetailState.collectAsState()
 
@@ -74,7 +61,6 @@ fun TilWriteScreen(
 
     LaunchedEffect(uiState.isSaved) {
         if (uiState.isSaved) {
-            // Log.d("til", "til saved! title: $title, learned: $learned")
             Toast.makeText(context, "TIL 작성이 완료되었어요.", Toast.LENGTH_SHORT).show()
             navController.popBackStack()
         }
@@ -86,7 +72,7 @@ fun TilWriteScreen(
                 title = { Text("TIL 작성") },
                 navigationIcon = {
                     IconButton(onClick = { navController.popBackStack() }) {
-                        Icon(Icons.Default.ArrowBack, "뒤로가기")
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, "뒤로가기")
                     }
                 },
             )
@@ -199,16 +185,3 @@ fun TilWriteScreen(
         }
     }
 }
-
-/*
-@Composable
-fun TilWriteScreen( navController: NavHostController) {
-    Scaffold() { innerPadding ->
-        Column(
-            modifier = Modifier.padding(innerPadding),
-            verticalArrangement = Arrangement.Center
-        ) {
-            Text("This is Write Screen.")
-        }
-    }
-}*/

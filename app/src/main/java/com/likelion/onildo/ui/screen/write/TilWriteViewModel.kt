@@ -3,7 +3,6 @@ package com.likelion.onildo.ui.screen.write
 import android.util.Log
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
@@ -41,7 +40,6 @@ class TilWriteViewModel @Inject constructor(
     var createdAt by mutableStateOf(0L)
         private set
 
-   //  val tilId: Long? = savedStateHandle.get<Long>("tilId")
     private val _tilId: Long = savedStateHandle.get<Long>("tilId") ?: -1L
     val tilId: Long? = if (_tilId == -1L) null else _tilId
 

@@ -7,11 +7,8 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.likelion.onildo.data.local.MonthlyReviewEntity
-import com.likelion.onildo.data.local.TilEntity
 import com.likelion.onildo.data.repository.MonthlyReviewRepository
 import com.likelion.onildo.data.repository.TilRepository
-import com.likelion.onildo.model.MonthlyReview
-import com.likelion.onildo.ui.screen.detail.DetailUiEvent
 import com.likelion.onildo.util.getMonthRange
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -23,7 +20,6 @@ import kotlinx.coroutines.launch
 import java.io.IOException
 import java.text.SimpleDateFormat
 import java.util.Calendar
-import java.util.Date
 import java.util.Locale
 import javax.inject.Inject
 

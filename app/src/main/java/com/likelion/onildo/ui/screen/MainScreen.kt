@@ -32,7 +32,6 @@ import com.likelion.onildo.ui.screen.stats.StatsScreen
 @Composable
 fun MainScreen(
     navController: NavHostController,
-    // rootNavController: NavHostController
 ) {
     val innerNavController: NavHostController = rememberNavController()
     val currentBackStackEntry by innerNavController.currentBackStackEntryAsState()
