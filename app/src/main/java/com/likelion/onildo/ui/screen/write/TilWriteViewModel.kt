@@ -1,21 +1,32 @@
 package com.likelion.onildo.ui.screen.write
 
+import android.content.Context
 import android.util.Log
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.glance.appwidget.updateAll
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.likelion.onildo.data.local.TilEntity
 import com.likelion.onildo.data.repository.TilRepository
 import com.likelion.onildo.ui.screen.detail.TilDetailState
+import com.likelion.onildo.ui.widget.TilWidget
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import javax.inject.Inject
+
+
+sealed class WriteUiEvent {
+    object writeTitle : WriteUiEvent()
+    object writeLearned : WriteUiEvent()
+}
 
 @HiltViewModel
 class TilWriteViewModel @Inject constructor(
@@ -28,6 +39,9 @@ class TilWriteViewModel @Inject constructor(
 
     private val _uiState = MutableStateFlow(WriteUiState())
     val uiState: StateFlow<WriteUiState> = _uiState.asStateFlow()
+
+    private val _uiEvent = MutableSharedFlow<WriteUiEvent>()
+    val uiEvent = _uiEvent.asSharedFlow()
 
     var title by mutableStateOf("")
         private set
@@ -60,13 +74,18 @@ class TilWriteViewModel @Inject constructor(
         Log.d("til", tomorrow)
     }
 
-    fun saveOrUpdateTil(
-        title: String,
-        learned: String,
-        difficulty: String,
-        tomorrow: String
-    ) {
+    fun saveOrUpdateTil(context: Context) {
+
         viewModelScope.launch {
+            if(title == "") {
+                _uiEvent.emit(WriteUiEvent.writeTitle)
+                return@launch
+            }
+            else if(learned == "") {
+                _uiEvent.emit(WriteUiEvent.writeLearned)
+                return@launch
+            }
+
             _uiState.value = _uiState.value.copy(isLoading = true, error = null)
 
             try {
@@ -111,6 +130,9 @@ class TilWriteViewModel @Inject constructor(
                     )
                     repository.insertTil(til)
                 }
+
+                // 위젯에 데이터 변경 알림
+                TilWidget().updateAll(context)
 
                 _uiState.value = _uiState.value.copy(
                     isLoading = false,

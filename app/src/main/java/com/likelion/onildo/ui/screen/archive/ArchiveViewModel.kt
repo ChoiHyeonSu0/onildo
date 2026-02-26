@@ -97,7 +97,7 @@ class ArchiveViewModel @Inject constructor(
         }
     }
 
-    fun generateMonthlyReview() {
+    fun generateMonthlyReview(id: Long = 0L) {
         _archiveState.value = ArchiveState.Generating
         viewModelScope.launch {
             runCatching {
@@ -118,13 +118,13 @@ class ArchiveViewModel @Inject constructor(
 
                 // 3. 엔티티 생성 및 DB 저장
                 val entity = MonthlyReviewEntity(
+                    id = id,
                     month = _selectedMonth.value,
                     summary = aiData.summary,
                     strength = aiData.strength,
                     improve = aiData.improve,
                     cheerMessage = aiData.cheerMessage,
                 )
-
                 monthlyReviewRepository.insertReview(entity).getOrThrow()
                 entity // 최종 성공 시 반환
             }.onSuccess { entity ->

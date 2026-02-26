@@ -47,12 +47,13 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 import com.likelion.onildo.ui.component.DifficultyLevelBar
+import com.likelion.onildo.ui.component.TrueFalseButtonRow
+import com.likelion.onildo.ui.theme.textBoldPurple
 
 @Composable
 fun TilDetailScreen(
     navController: NavHostController,
     viewModel: TilDetailViewModel = hiltViewModel(),
-    // tilId: Long?
 ) {
     val tilDetailState by viewModel.tilDetailState.collectAsState()
     var showDialog by remember { mutableStateOf(false) }
@@ -102,7 +103,7 @@ fun TilDetailScreen(
                     LabeledCard(
                         title = "배운 것",
                         backgroundColor = Color.White,
-                        borderColor = Color(0xFF6750A4)
+                        borderColor = textBoldPurple
                     ) {
                         Text(til.learned)
                     }
@@ -112,7 +113,7 @@ fun TilDetailScreen(
                     LabeledCard(
                         title = "어려웠던 점",
                         backgroundColor = Color.White,
-                        borderColor = Color(0xFF6750A4)
+                        borderColor = textBoldPurple
                     ) {
                         Text(til.difficulty ?: "")
                     }
@@ -122,7 +123,7 @@ fun TilDetailScreen(
                     LabeledCard(
                         title = "내일 할 일" ,
                         backgroundColor = Color.White,
-                        borderColor = Color(0xFF6750A4)
+                        borderColor = textBoldPurple
                     ) {
                         Text(til.tomorrow ?: "")
                     }
@@ -134,7 +135,7 @@ fun TilDetailScreen(
                     LabeledCard(
                         title = "AI 분석 결과",
                         backgroundColor = Color.White,
-                        borderColor = Color(0xFF6750A4)
+                        borderColor = textBoldPurple
                     ) {
                         AIAnnotatedStringText("감정 점수", til.emotion)
                         DifficultyLevelBar(Difficulty.fromLabel(til.difficultyLevel))
@@ -143,30 +144,13 @@ fun TilDetailScreen(
 
                     Spacer(modifier = Modifier.height(32.dp))
 
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceEvenly
-                    ) {
-
-                        Button(
-                            onClick = { navController.navigate("write?tilId=${viewModel.tilId}") },
-                            modifier = Modifier.size(width = 120.dp, height = 60.dp),
-                            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF6750A4)),
-                            shape = RoundedCornerShape(30.dp)
-                        ) {
-                            Text("수정", fontSize = 18.sp, color = Color.White)
-                        }
-
-
-                        Button(
-                            onClick = { showDialog = true },
-                            modifier = Modifier.size(width = 120.dp, height = 60.dp),
-                            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFB3261E)),
-                            shape = RoundedCornerShape(30.dp)
-                        ) {
-                            Text("삭제", fontSize = 18.sp, color = Color.White)
-                        }
-                    }
+                    // 수정, 삭제 버튼
+                    TrueFalseButtonRow(
+                        trueText = "수정",
+                        trueOnClick = { navController.navigate("write?tilId=${viewModel.tilId}") },
+                        falseText = "삭제",
+                        falseOnClick = { showDialog = true }
+                    )
                 }
 
                 if(showDialog) {
@@ -175,7 +159,7 @@ fun TilDetailScreen(
                         confirmButton = {
                             TextButton(onClick = {
                                 showDialog = false
-                                viewModel.deleteTil(til)
+                                viewModel.deleteTil(til, context)
                             }) {
                                 Text("확인")
                             }

@@ -19,12 +19,14 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavHostController
+import com.likelion.onildo.ui.theme.Purple80
 import com.patrykandpatrick.vico.compose.axis.horizontal.rememberBottomAxis
 import com.patrykandpatrick.vico.compose.axis.vertical.rememberStartAxis
 import com.patrykandpatrick.vico.compose.chart.Chart
 import com.patrykandpatrick.vico.compose.chart.column.columnChart
 import com.patrykandpatrick.vico.compose.chart.line.lineChart
 import com.patrykandpatrick.vico.compose.chart.line.lineSpec
+import com.patrykandpatrick.vico.compose.component.lineComponent
 import com.patrykandpatrick.vico.core.axis.AxisItemPlacer
 
 @Composable
@@ -59,7 +61,7 @@ fun StatsScreen(
                         chart = lineChart(
                             lines = listOf(
                                 lineSpec(
-                                    lineColor = Color.Gray /*MaterialTheme.colorScheme.primary.toArgb()*/
+                                    lineColor = Purple80
                                 )
                             )
                         ),
@@ -97,7 +99,13 @@ fun StatsScreen(
                     )
 
                     Chart(
-                        chart = columnChart(),
+                        chart = columnChart(
+                            columns = listOf(
+                                lineComponent(
+                                    color = Purple80
+                                )
+                            )
+                        ),
                         model = colChartViewModel,
                         modifier = Modifier
                             .fillMaxWidth()

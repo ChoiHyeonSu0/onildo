@@ -49,6 +49,8 @@ import java.util.Calendar
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.likelion.onildo.ui.theme.Purple80
+import com.likelion.onildo.ui.theme.textBoldPurple
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -88,7 +90,8 @@ fun ArchiveScreen(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(vertical = 16.dp)
+                .padding(vertical = 16.dp),
+            verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
                 text = "년월 선택",
@@ -101,14 +104,17 @@ fun ArchiveScreen(
             Box(
                 modifier = Modifier
                     .weight(1f)
-                    .background(Color(0xFFE0E0E0), RoundedCornerShape(4.dp))
+                    .background(Purple80, RoundedCornerShape(8.dp))
                     .clickable(
                         onClick = {
                             viewModel.showDialog()
                         }
                     )
             ) {
-                Text(selectedMonth)
+                Text(
+                    modifier = Modifier.padding(8.dp),
+                    text = selectedMonth
+                )
             }
         }
 
@@ -183,32 +189,53 @@ fun ArchiveScreen(
                 Text(
                     text = "이번 달 학습 요약",
                     fontSize = 16.sp,
-                    fontWeight = FontWeight.ExtraBold
+                    fontWeight = FontWeight.ExtraBold,
+                    color = textBoldPurple
                 )
                 Text(state.til.summary)
+                Spacer(modifier = Modifier.height(8.dp))
 
                 Text(
                     text = "잘한 점",
                     fontSize = 16.sp,
-                    fontWeight = FontWeight.ExtraBold
+                    fontWeight = FontWeight.ExtraBold,
+                    color = textBoldPurple
                 )
                 Text(state.til.strength)
+                Spacer(modifier = Modifier.height(8.dp))
 
                 Text(
                     text = "개선할 점",
                     fontSize = 16.sp,
-                    fontWeight = FontWeight.ExtraBold
+                    fontWeight = FontWeight.ExtraBold,
+                    color = textBoldPurple
                 )
                 Text(state.til.improve)
+                Spacer(modifier = Modifier.height(8.dp))
 
                 Text(
                     text = "다음 달 응원 메시지",
                     fontSize = 16.sp,
-                    fontWeight = FontWeight.ExtraBold
+                    fontWeight = FontWeight.ExtraBold,
+                    color = textBoldPurple
                 )
                 Text(state.til.cheerMessage)
+                Spacer(modifier = Modifier.height(12.dp))
 
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.Center
+                ) {
 
+                    Button(
+                        onClick = { viewModel.generateMonthlyReview(id = state.til.id) },
+                        modifier = Modifier.size(width = 160.dp, height = 60.dp),
+                        colors = ButtonDefaults.buttonColors(containerColor = textBoldPurple),
+                        shape = RoundedCornerShape(30.dp)
+                    ) {
+                        Text("회고 재생성", fontSize = 18.sp, color = Color.White)
+                    }
+                }
 
             }
             is ArchiveState.Error -> {
@@ -217,7 +244,7 @@ fun ArchiveScreen(
         }
 
 
-        Spacer(modifier = Modifier.weight(2f))
+        Spacer(modifier = Modifier.weight(1.5f))
 
         if(viewModel.showDialog) {
             AlertDialog(
