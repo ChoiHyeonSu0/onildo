@@ -102,4 +102,7 @@ dependencies {
     // =============== Vico 차트 ===============
     implementation("com.patrykandpatrick.vico:compose-m3:1.13.1")
 
+    // =============== Glance(Widget) =============
+    implementation("androidx.glance:glance-appwidget:1.0.0")
+    implementation("androidx.glance:glance-material3:1.0.0")
 }

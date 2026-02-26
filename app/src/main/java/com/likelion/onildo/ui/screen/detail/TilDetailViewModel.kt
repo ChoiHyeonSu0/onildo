@@ -1,13 +1,14 @@
 package com.likelion.onildo.ui.screen.detail
 
+import android.content.Context
+import androidx.glance.appwidget.updateAll
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.likelion.onildo.data.local.TilEntity
 import com.likelion.onildo.data.repository.TilRepository
-import com.likelion.onildo.ui.screen.home.TilListState
+import com.likelion.onildo.ui.widget.TilWidget
 import dagger.hilt.android.lifecycle.HiltViewModel
-import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -51,10 +52,12 @@ class TilDetailViewModel @Inject constructor(
         }
     }
 
-    fun deleteTil(til: TilEntity) {
+    fun deleteTil(til: TilEntity, context: Context) {
         viewModelScope.launch {
             repository.deleteTil(til)
                 .onSuccess {
+                    // 위젯에 데이터 변경 알림
+                    TilWidget().updateAll(context)
                     _uiEvent.emit(DetailUiEvent.NavigateBack)
                 }
                 .onFailure {

@@ -47,30 +47,6 @@ fun TilListCard(
         }
     )
 
-    /*Card(
-        modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(containerColor = Color(0xFFD199FF)), // 보라색 배경
-        border = CardDefaults.outlinedCardBorder(), // 검은색 테두리 효과
-        onClick = { navController.navigate("detail/${til.id}")}
-    ) {
-        Column(
-            modifier = Modifier.padding(20.dp)
-        ) {
-            Row {
-                Text(text = emoji, fontSize = 20.sp, modifier = Modifier.alignByBaseline())
-                Spacer(modifier = Modifier.width(8.dp))
-                Text(text = til.title, fontSize = 18.sp, fontWeight = FontWeight.Medium,
-                    modifier = Modifier
-                        .weight(1f)
-                        .alignByBaseline())
-            }
-            Spacer(modifier = Modifier.height(12.dp))
-            Text(text = formatMillisToTime(til.createdAt), fontSize = 16.sp)
-        }
-    }
-    Spacer(modifier = Modifier.height(20.dp))*/
-
     SwipeToDismissBox(
         state = dismissState,
         enableDismissFromStartToEnd = false,

@@ -25,18 +25,19 @@ import com.likelion.onildo.ui.navigation.AppDestinations
 import com.likelion.onildo.ui.screen.archive.ArchiveScreen
 import com.likelion.onildo.ui.screen.home.HomeScreen
 import com.likelion.onildo.ui.screen.stats.StatsScreen
-
+import com.likelion.onildo.util.AppExitHandler
 
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MainScreen(
     navController: NavHostController,
-    // rootNavController: NavHostController
 ) {
     val innerNavController: NavHostController = rememberNavController()
     val currentBackStackEntry by innerNavController.currentBackStackEntryAsState()
     val currentRoute = currentBackStackEntry?.destination?.route
+
+    AppExitHandler()
 
     Scaffold(
         topBar = {

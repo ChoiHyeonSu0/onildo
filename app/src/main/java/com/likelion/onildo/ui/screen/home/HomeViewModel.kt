@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.likelion.onildo.data.local.TilEntity
 import com.likelion.onildo.data.repository.TilRepository
+import com.likelion.onildo.util.setTilListByDate
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -11,10 +12,6 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import java.text.SimpleDateFormat
-import java.util.Calendar
-import java.util.Date
-import java.util.Locale
 import javax.inject.Inject
 
 
@@ -52,23 +49,6 @@ class HomeViewModel @Inject constructor(
                     _tilListState.value = TilListState.Error("데이터 로딩 중 오류 발생")
                 }
         }
-    }
-
-    fun Long.setTilListByDate(): String {
-        // 작성 TIL 날짜 문자열 생성
-        val formatter = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
-        val tilDay = formatter.format(Date(this))
-
-        // 오늘, 어제 날짜 문자열 생성
-        val today = formatter.format(Date(System.currentTimeMillis()))
-
-        val calendar = Calendar.getInstance()
-        calendar.add(Calendar.DAY_OF_YEAR, -1)
-        val yesterday = formatter.format(calendar.time)
-
-        if(tilDay == today) return "오늘"
-        else if(tilDay == yesterday) return "어제"
-        else return formatter.format(Date(this))
     }
 
     fun deleteTil(til: TilEntity) {

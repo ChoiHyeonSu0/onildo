@@ -36,8 +36,7 @@ fun AppNavHost() {
              route = AppDestinations.DETAIL,
              arguments = listOf(navArgument("tilId") { type = NavType.LongType } )
          ) { backStackEntry ->
-             val tilId = backStackEntry.arguments?.getLong("tilId")
-             TilDetailScreen(navController = navController, tilId = tilId)
+             TilDetailScreen(navController = navController)
          }
 
          composable(

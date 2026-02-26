@@ -29,5 +29,8 @@ interface TilDao {
     suspend fun deleteTil(til: TilEntity)
 
     @Query("SELECT * FROM tils WHERE createdAt >= :startTime ORDER BY createdAt ASC")
-    fun getTilsForMonth(startTime: Long): Flow<List<TilEntity>>
+    fun getTilsRecently(startTime: Long): Flow<List<TilEntity>>
+
+    @Query("SELECT * FROM tils ORDER BY createdAt DESC LIMIT 1")
+    suspend fun getLatestTil(): TilEntity?
 }

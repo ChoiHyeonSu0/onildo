@@ -2,6 +2,7 @@ package com.likelion.onildo.di
 
 import android.content.Context
 import androidx.room.Room
+import com.likelion.onildo.data.local.MonthlyReviewDao
 import com.likelion.onildo.data.local.TilDao
 import com.likelion.onildo.data.local.TilDatabase
 import dagger.Module
@@ -29,5 +30,10 @@ object DatabaseModule {
     @Provides
     fun provideTilDao(database: TilDatabase): TilDao {
         return database.tilDao() // OnildoDatabase에 정의된 추상 함수 호출
+    }
+
+    @Provides
+    fun provideMonthlyReviewDao(database: TilDatabase): MonthlyReviewDao {
+        return database.reviewDao()
     }
 }

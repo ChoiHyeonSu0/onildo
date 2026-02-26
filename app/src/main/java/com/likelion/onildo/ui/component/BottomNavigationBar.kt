@@ -9,7 +9,10 @@ import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.painterResource
+import com.likelion.onildo.R
 import com.likelion.onildo.ui.navigation.AppDestinations
+import com.likelion.onildo.ui.theme.textBoldPurple
 
 @Composable
 fun BottomNavigationBar(
@@ -18,8 +21,8 @@ fun BottomNavigationBar(
 ) {
     NavigationBar {
         val itemColors = NavigationBarItemDefaults.colors(
-            selectedIconColor = MaterialTheme.colorScheme.primary,
-            selectedTextColor = MaterialTheme.colorScheme.primary,
+            selectedIconColor = textBoldPurple,
+            selectedTextColor = textBoldPurple,
             unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
             unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant,
             indicatorColor = MaterialTheme.colorScheme.background
@@ -28,7 +31,10 @@ fun BottomNavigationBar(
         NavigationBarItem(
             selected = currentRoute == AppDestinations.STATS,
             onClick = { onTabSelected(AppDestinations.STATS) },
-            icon = { Icon(Icons.Default.Home, contentDescription = "통계") },
+            icon = { Icon(
+                painter = painterResource(id = R.drawable.area_chart),
+                contentDescription = "통계"
+            )},
             label = { Text("통계") },
             colors = itemColors
         )
@@ -44,7 +50,10 @@ fun BottomNavigationBar(
         NavigationBarItem(
             selected = currentRoute == AppDestinations.ARCHIVE,
             onClick = { onTabSelected(AppDestinations.ARCHIVE) },
-            icon = { Icon(Icons.Default.Home, contentDescription = "회고") },
+            icon = { Icon(
+                painter = painterResource(id = R.drawable.archive),
+                contentDescription = "회고"
+            )},
             label = { Text("회고") },
             colors = itemColors
         )
